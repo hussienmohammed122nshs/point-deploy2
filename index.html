@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة بوينت - نقطة التميز في التكنولوجيا</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* أنماط مؤشر الماوس الجديد */
+        body {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="%23667eea"><circle cx="12" cy="12" r="10" /></svg>'), auto;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
+        
+        a, button, .language-toggle, .service-card, .work-card, .consultation-button {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="%23ff6b6b"><circle cx="12" cy="12" r="10" /></svg>'), pointer;
+        }
+
+        /* تأثير خيوط الماوس */
+        .mouse-trail {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.2);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: multiply;
+            z-index: 9999;
+            transition: transform 0.1s ease-out;
+        }
+
+        .mouse-trail::before,
+        .mouse-trail::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: inherit;
+            animation: pulse 2s infinite ease-out;
+        }
+
+        .mouse-trail::before {
+            animation-delay: 0.5s;
+        }
+
+        .mouse-trail::after {
+            animation-delay: 1s;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+
+        /* تأثير الخيوط المتحركة */
+        .mouse-string {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9998;
+            filter: blur(1px);
+            transition: all 0.3s ease-out;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Language Toggle */
+        .language-toggle {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-right: 1rem;
+        }
+
+        .language-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 0 2rem;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1rem;
+            animation: slideInUp 1s ease-out;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            animation: slideInUp 1s ease-out 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            animation: slideInUp 1s ease-out 0.4s both;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            animation: floatAround 15s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 5s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 10s;
+        }
+
+        @keyframes floatAround {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-50px) translateX(50px) rotate(90deg);
+            }
+            50% {
+                transform: translateY(-20px) translateX(-30px) rotate(180deg);
+            }
+            75% {
+                transform: translateY(-70px) translateX(-50px) rotate(270deg);
+            }
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 2rem;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Our Work Section */
+        .our-work {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #e7eced 0%, #f3f1f0 100%);
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .work-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .work-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .work-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .work-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .work-card:hover .work-image img {
+            transform: scale(1.1);
+        }
+
+        .work-content {
+            padding: 1.5rem;
+        }
+
+        .work-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .work-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .work-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .work-tag {
+            background: #f0f4ff;
+            color: #3b82f6;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            margin-bottom: 2rem;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1rem;
+            color: #3498db;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .social-link {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: scale(1.1) rotate(360deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Scroll animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Consultation Section */
+        .consultation {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .consultation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><polygon points="30,0 60,30 30,60 0,30" fill="rgba(255,255,255,0.05)"/></svg>') repeat;
+            animation: rotatePattern 30s linear infinite;
+        }
+
+        @keyframes rotatePattern {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .consultation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .consultation-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .consultation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .consultation-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .consultation-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .consultation-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            position: relative;
+        }
+
+        .consultation-icon::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.2); opacity: 0; }
+        }
+
+        .consultation-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .consultation-card p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #f5576c;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .price span {
+            font-size: 1.5rem;
+            color: #666;
+        }
+
+        .consultation-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #f5576c, #f093fb);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .consultation-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(245, 87, 108, 0.4);
+        }
+
+        /* تصميم أزرار الحجز المتطورة */
+        .book-btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 200% 200%;
+            color: white;
+            text-decoration: none;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+            transform: perspective(1000px) rotateX(0deg);
+            animation: gradientShift 3s ease-in-out infinite;
+            text-align: center;
+            min-width: 200px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* تأثير الموجة المتحركة داخل الزر */
+        .book-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3), 
+                transparent
+            );
+            transition: left 0.6s ease;
+            z-index: 1;
+        }
+
+        .book-btn:hover::before {
+            left: 100%;
+        }
+
+        /* تأثير الإضاءة الخارجية */
+        .book-btn::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #667eea);
+            border-radius: 60px;
+            z-index: -1;
+            filter: blur(15px);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .book-btn:hover::after {
+            opacity: 0.7;
+            animation: glowPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+
+        /* تأثيرات الهوفر المتقدمة */
+        .book-btn:hover {
+            transform: perspective(1000px) rotateX(-5deg) translateY(-8px);
+            box-shadow: 
+                0 20px 50px rgba(102, 126, 234, 0.5),
+                0 0 50px rgba(240, 147, 251, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .book-btn:active {
+            transform: perspective(1000px) rotateX(-2deg) translateY(-3px);
+            transition: all 0.1s ease;
+        }
+
+        /* تأثير النص المتحرك */
+        .book-btn span {
+            position: relative;
+            z-index: 2;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .book-btn:hover span {
+            transform: translateY(-2px);
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* أيقونة الحجز */
+        .book-btn .book-icon {
+            display: inline-block;
+            margin-left: 0.5rem;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .book-btn:hover .book-icon {
+            transform: translateX(3px) rotate(10deg);
+        }
+
+        /* تأثير الجسيمات المحيطة بالزر */
+        .book-btn-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .book-btn-container::before,
+        .book-btn-container::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: linear-gradient(45deg, #667eea, #f093fb);
+            border-radius: 50%;
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .book-btn-container::before {
+            top: -10px;
+            left: 20%;
+            animation: floatParticle 2s ease-in-out infinite;
+        }
+
+        .book-btn-container::after {
+            bottom: -10px;
+            right: 20%;
+            animation: floatParticle 2s ease-in-out infinite reverse;
+        }
+
+        .book-btn-container:hover::before,
+        .book-btn-container:hover::after {
+            opacity: 1;
+        }
+
+        @keyframes floatParticle {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-15px) scale(1.2); }
+        }
+
+        /* استجابة للشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .book-btn {
+                padding: 1rem 2rem;
+                font-size: 1.1rem;
+                min-width: 150px;
+            }
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            color: #27ae60;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- تأثيرات الماوس سيتم إضافتها عبر الجافاسكريبت -->
+    
+    <header>
+        <nav>
+            <div class="logo">POINT</div>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                    <li><a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a></li>
+                    <li><a href="#work" data-ar="أعمالنا" data-en="Our Work">أعمالنا</a></li>
+                    <li><a href="#consultation" data-ar="الاستشارات" data-en="Consultation">الاستشارات</a></li>
+                    <li><a href="#about" data-ar="من نحن" data-en="About">من نحن</a></li>
+                    <li><a href="#contact" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a></li>
+                </ul>
+                <button class="language-toggle" onclick="toggleLanguage()">
+                    <span id="lang-text">English</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        
+        <div class="hero-content">
+            <h1 data-ar="شركة بوينت" data-en="Point Company">شركة بوينت</h1>
+            <p data-ar="نقطة التميز في عالم التكنولوجيا والابتكار" data-en="The point of excellence in technology and innovation">نقطة التميز في عالم التكنولوجيا والابتكار</p>
+            <a href="#services" class="cta-button" data-ar="اكتشف خدماتنا" data-en="Discover Our Services">اكتشف خدماتنا</a>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll" data-ar="خدماتنا" data-en="Our Services">خدماتنا</h2>
+            <div class="services-grid">
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">💻</div>
+                    <h3 data-ar="تطوير البرمجيات" data-en="Software Development">تطوير البرمجيات</h3>
+                    <p data-ar="نقدم حلول برمجية متطورة ومبتكرة تلبي احتياجات عملائنا وتواكب أحدث التطورات التكنولوجية" data-en="We provide advanced and innovative software solutions that meet our clients' needs and keep up with the latest technological developments">نقدم حلول برمجية متطورة ومبتكرة تلبي احتياجات عملائنا وتواكب أحدث التطورات التكنولوجية</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">📱</div>
+                    <h3 data-ar="تطبيقات الموبايل" data-en="Mobile Apps">تطبيقات الموبايل</h3>
+                    <p data-ar="تصميم وتطوير تطبيقات الهواتف الذكية بأحدث التقنيات لنظامي iOS و Android" data-en="Design and develop smartphone applications with the latest technologies for iOS and Android systems">تصميم وتطوير تطبيقات الهواتف الذكية بأحدث التقنيات لنظامي iOS و Android</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">🌐</div>
+                    <h3 data-ar="تصميم المواقع" data-en="Web Design">تصميم المواقع</h3>
+                    <p data-ar="إنشاء مواقع ويب عصرية وسريعة الاستجابة تضمن تجربة مستخدم مميزة" data-en="Creating modern and responsive websites that ensure an exceptional user experience">إنشاء مواقع ويب عصرية وسريعة الاستجابة تضمن تجربة مستخدم مميزة</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">🚀</div>
+                    <h3 data-ar="الذكاء الاصطناعي" data-en="Artificial Intelligence">الذكاء الاصطناعي</h3>
+                    <p data-ar="تطوير حلول الذكاء الاصطناعي والتعلم الآلي لأتمتة العمليات وتحسين الكفاءة" data-en="Developing AI and machine learning solutions to automate processes and improve efficiency">تطوير حلول الذكاء الاصطناعي والتعلم الآلي لأتمتة العمليات وتحسين الكفاءة</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">🔐</div>
+                    <h3 data-ar="الأمن السيبراني" data-en="Cybersecurity">الأمن السيبراني</h3>
+                    <p data-ar="حماية البيانات والأنظمة من التهديدات السيبرانية بأحدث تقنيات الأمان" data-en="Protecting data and systems from cyber threats with the latest security technologies">حماية البيانات والأنظمة من التهديدات السيبرانية بأحدث تقنيات الأمان</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">☁️</div>
+                    <h3 data-ar="الحوسبة السحابية" data-en="Cloud Computing">الحوسبة السحابية</h3>
+                    <p data-ar="خدمات الحوسبة السحابية المتكاملة لتحسين الأداء وخفض التكاليف" data-en="Comprehensive cloud computing services to improve performance and reduce costs">خدمات الحوسبة السحابية المتكاملة لتحسين الأداء وخفض التكاليف</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Work Section -->
+    <section id="work" class="our-work">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll" data-ar="أعمالنا" data-en="Our Work">أعمالنا</h2>
+            <div class="work-grid">
+                <div class="work-card animate-on-scroll">
+                    <div class="work-image">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Restaurant Management System">
+                    </div>
+                    <div class="work-content">
+                        <h3 data-ar="برنامج إدارة المطاعم 'الكابتن'" data-en="Restaurant Management System 'Captain'">برنامج إدارة المطاعم "الكابتن"</h3>
+                        <p data-ar="نظام متكامل لإدارة المطاعم يشمل إدارة الطلبات، المخزون، الموظفين، والحسابات" data-en="Comprehensive restaurant management system including order management, inventory, staff, and accounting">نظام متكامل لإدارة المطاعم يشمل إدارة الطلبات، المخزون، الموظفين، والحسابات</p>
+                        <div class="work-tags">
+                            <span class="work-tag">#إدارة_المطاعم</span>
+                            <span class="work-tag">#نقاط_البيع</span>
+                            <span class="work-tag">#حلول_متكاملة</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="work-card animate-on-scroll">
+                    <div class="work-image">
+                        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="School Management System">
+                    </div>
+                    <div class="work-content">
+                        <h3 data-ar="برنامج إدارة المدارس" data-en="School Management System">برنامج إدارة المدارس</h3>
+                        <p data-ar="نظام متكامل لإدارة المدارس يشمل الحضور، الدرجات، الجداول، والاتصال مع أولياء الأمور" data-en="Comprehensive school management system including attendance, grades, schedules, and parent communication">نظام متكامل لإدارة المدارس يشمل الحضور، الدرجات، الجداول، والاتصال مع أولياء الأمور</p>
+                        <div class="work-tags">
+                            <span class="work-tag">#التعليم</span>
+                            <span class="work-tag">#إدارة_المدارس</span>
+                            <span class="work-tag">#المنصات_التعليمية</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="work-card animate-on-scroll">
+                    <div class="work-image">
+                        <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Pharmacy Assistant">
+                    </div>
+                    <div class="work-content">
+                        <h3 data-ar="برنامج المساعد الصيدلي" data-en="Pharmacy Assistant">برنامج المساعد الصيدلي</h3>
+                        <p data-ar="نظام متكامل لإدارة الصيدليات يشمل الوصفات الطبية، المخزون، والتفاعلات الدوائية" data-en="Comprehensive pharmacy management system including prescriptions, inventory, and drug interactions">نظام متكامل لإدارة الصيدليات يشمل الوصفات الطبية، المخزون، والتفاعلات الدوائية</p>
+                        <div class="work-tags">
+                            <span class="work-tag">#الصحة</span>
+                            <span class="work-tag">#إدارة_الصيدليات</span>
+                            <span class="work-tag">#الرعاية_الصحية</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="work-card animate-on-scroll">
+                    <div class="work-image">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Medical Lab System">
+                    </div>
+                    <div class="work-content">
+                        <h3 data-ar="برنامج المختبر الطبي" data-en="Medical Lab System">برنامج المختبر الطبي</h3>
+                        <p data-ar="نظام متكامل لإدارة المختبرات الطبية يشمل التحاليل، النتائج، والتقارير الطبية" data-en="Comprehensive medical lab management system including tests, results, and medical reports">نظام متكامل لإدارة المختبرات الطبية يشمل التحاليل، النتائج، والتقارير الطبية</p>
+                        <div class="work-tags">
+                            <span class="work-tag">#المختبرات</span>
+                            <span class="work-tag">#التحاليل_الطبية</span>
+                            <span class="work-tag">#الرعاية_الصحية</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="work-card animate-on-scroll">
+                    <div class="work-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Ticketing System">
+                    </div>
+                    <div class="work-content">
+                        <h3 data-ar="نظام التذاكر للإبلاغ عن المشاكل" data-en="Ticketing System for Issue Reporting">نظام التذاكر للإبلاغ عن المشاكل</h3>
+                        <p data-ar="نظام متكامل لتتبع المشاكل وحلولها مع إمكانية تخصيص سير العمل وإدارة الأولويات" data-en="Comprehensive system for tracking and resolving issues with customizable workflows and priority management">نظام متكامل لتتبع المشاكل وحلولها مع إمكانية تخصيص سير العمل وإدارة الأولويات</p>
+                        <div class="work-tags">
+                            <span class="work-tag">#إدارة_المشاكل</span>
+                            <span class="work-tag">#دعم_العملاء</span>
+                            <span class="work-tag">#تتبع_الحالات</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="consultation" class="consultation">
+    <div class="container">
+        <h2 class="section-title animate-on-scroll" data-ar="الاستشارات البرمجية" data-en="Programming Consultations" style="color: white;">الاستشارات البرمجية</h2>
+        <div class="consultation-grid">
+            
+            <!-- استشارة نصية -->
+            <div class="consultation-card animate-on-scroll">
+                <div class="consultation-icon">💬</div>
+                <h3 data-ar="استشارة نصية" data-en="Text Consultation">استشارة نصية</h3>
+                <p data-ar="احصل على استشارة برمجية متخصصة عبر الرسائل النصية مع خبرائنا المتمرسين" data-en="Get specialized programming consultation via text messages with our experienced experts">احصل على استشارة برمجية متخصصة عبر الرسائل النصية مع خبرائنا المتمرسين</p>
+                <ul class="features-list">
+                    <li data-ar="رد سريع خلال 24 ساعة" data-en="Quick response within 24 hours">رد سريع خلال 24 ساعة</li>
+                    <li data-ar="حلول مفصلة ومكتوبة" data-en="Detailed written solutions">حلول مفصلة ومكتوبة</li>
+                    <li data-ar="مراجعة أكواد مجانية" data-en="Free code review">مراجعة أكواد مجانية</li>
+                </ul>
+                <div class="price">
+                    $0 <span data-ar="لكل استشارة" data-en="per consultation">لكل استشارة</span>
+                </div>
+                                <a href="booking_page.html" class="book-btn">احجز استشارة</a>
+
+            </div>
+            
+            <!-- استشارة فيديو -->
+            <div class="consultation-card animate-on-scroll">
+                <div class="consultation-icon">🎥</div>
+                <h3 data-ar="استشارة فيديو" data-en="Video Consultation">استشارة فيديو</h3>
+                <p data-ar="جلسة استشارية مباشرة عبر الفيديو لحل مشاكلك البرمجية بطريقة تفاعلية" data-en="Live video consultation session to solve your programming problems interactively">جلسة استشارية مباشرة عبر الفيديو لحل مشاكلك البرمجية بطريقة تفاعلية</p>
+                <ul class="features-list">
+                    <li data-ar="جلسة مباشرة 60 دقيقة" data-en="60-minute live session">جلسة مباشرة 60 دقيقة</li>
+                    <li data-ar="مشاركة الشاشة والأكواد" data-en="Screen and code sharing">مشاركة الشاشة والأكواد</li>
+                    <li data-ar="تسجيل الجلسة مجاناً" data-en="Free session recording">تسجيل الجلسة مجاناً</li>
+                    <li data-ar="متابعة لمدة أسبوع" data-en="One week follow-up">متابعة لمدة أسبوع</li>
+                </ul>
+                <div class="price">
+                    $5 <span data-ar="لكل جلسة" data-en="per session">لكل جلسة</span>
+                </div>
+                <a href="booking_page.html" class="book-btn">احجز استشارة</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+    <section class="stats">
+        <div class="container">
+            <h2 class="section-title" data-ar="إحصائياتنا" data-en="Our Statistics">إحصائياتنا</h2>
+            <div class="stats-grid">
+                <div class="stat-item animate-on-scroll">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label" data-ar="مشروع مكتمل" data-en="Completed Projects">مشروع مكتمل</div>
+                </div>
+                <div class="stat-item animate-on-scroll">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label" data-ar="عميل راضي" data-en="Happy Clients">عميل راضي</div>
+                </div>
+                <div class="stat-item animate-on-scroll">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label" data-ar="خبير متخصص" data-en="Expert Specialists">خبير متخصص</div>
+                </div>
+                <div class="stat-item animate-on-scroll">
+                    <div class="stat-number">4+</div>
+                    <div class="stat-label" data-ar="سنوات خبرة" data-en="Years Experience">سنوات خبرة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="contact-info">
+                <h3 data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h3>
+                <p>📞  07714992467</p>
+                <p data-ar="📍 البصرة، العراق" data-en="📍 Basra, Iraq">📍 البصرة، العراق</p>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-link">📘</a>
+                <a href="#" class="social-link">🐦</a>
+                <a href="#" class="social-link">📷</a>
+                <a href="#" class="social-link">💼</a>
+            </div>
+            
+            <p data-ar="&copy; 2025 شركة بوينت. جميع الحقوق محفوظة." data-en="&copy; 2025 Point Company. All rights reserved.">&copy; 2025 شركة بوينت. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // تأثيرات الماوس الجديدة
+        document.addEventListener('DOMContentLoaded', function() {
+            // إنشاء تأثير الماوس الأساسي
+            const mouseTrail = document.createElement('div');
+            mouseTrail.className = 'mouse-trail';
+            document.body.appendChild(mouseTrail);
+
+            // إنشاء خيوط الماوس
+            const strings = [];
+            for (let i = 0; i < 5; i++) {
+                const string = document.createElement('div');
+                string.className = 'mouse-string';
+                document.body.appendChild(string);
+                strings.push({
+                    element: string,
+                    x: 0,
+                    y: 0,
+                    delay: i * 0.1
+                });
+            }
+
+            // متابعة حركة الماوس
+            let mouseX = 0, mouseY = 0;
+            let posX = 0, posY = 0;
+            
+            document.addEventListener('mousemove', function(e) {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                
+                // تأثير الماوس الأساسي
+                mouseTrail.style.left = mouseX + 'px';
+                mouseTrail.style.top = mouseY + 'px';
+                
+                // تأثير الخيوط
+                strings.forEach((string, index) => {
+                    setTimeout(() => {
+                        string.x = mouseX + (Math.random() * 20 - 10);
+                        string.y = mouseY + (Math.random() * 20 - 10);
+                        string.element.style.left = string.x + 'px';
+                        string.element.style.top = string.y + 'px';
+                        string.element.style.opacity = '0.7';
+                        
+                        setTimeout(() => {
+                            string.element.style.opacity = '0';
+                        }, 100);
+                    }, index * 50);
+                });
+                
+                // تأثير الجسيمات الصغيرة
+                if (Math.random() > 0.7) {
+                    createParticle(mouseX, mouseY);
+                }
+            });
+
+            // إنشاء جسيمات صغيرة
+            function createParticle(x, y) {
+                const particle = document.createElement('div');
+                particle.className = 'mouse-string';
+                particle.style.width = Math.random() * 4 + 1 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                document.body.appendChild(particle);
+                
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 2 + 1;
+                const lifetime = Math.random() * 1000 + 500;
+                
+                let posX = x;
+                let posY = y;
+                let opacity = 1;
+                
+                const animate = () => {
+                    posX += Math.cos(angle) * velocity;
+                    posY += Math.sin(angle) * velocity;
+                    opacity -= 0.02;
+                    
+                    particle.style.left = posX + 'px';
+                    particle.style.top = posY + 'px';
+                    particle.style.opacity = opacity;
+                    
+                    if (opacity > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        particle.remove();
+                    }
+                };
+                
+                animate();
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, lifetime);
+            }
+
+            // تأثير عند النقر
+            document.addEventListener('click', function(e) {
+                for (let i = 0; i < 10; i++) {
+                    createParticle(e.clientX, e.clientY);
+                }
+                
+                // موجة تأثير عند النقر
+                const wave = document.createElement('div');
+                wave.className = 'mouse-trail';
+                wave.style.background = 'rgba(255, 107, 107, 0.3)';
+                wave.style.width = '10px';
+                wave.style.height = '10px';
+                wave.style.left = e.clientX + 'px';
+                wave.style.top = e.clientY + 'px';
+                wave.style.transition = 'all 0.5s ease-out';
+                document.body.appendChild(wave);
+                
+                setTimeout(() => {
+                    wave.style.width = '100px';
+                    wave.style.height = '100px';
+                    wave.style.opacity = '0';
+                }, 10);
+                
+                setTimeout(() => {
+                    wave.remove();
+                }, 600);
+            });
+        });
+
+        // Language Toggle Functionality
+        let currentLang = 'ar';
+        
+        function toggleLanguage() {
+            const html = document.documentElement;
+            const langText = document.getElementById('lang-text');
+            
+            if (currentLang === 'ar') {
+                // Switch to English
+                currentLang = 'en';
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                langText.textContent = 'العربية';
+                
+                // Update all elements with translation data
+                document.querySelectorAll('[data-en]').forEach(element => {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = element.getAttribute('data-en');
+                    } else {
+                        element.textContent = element.getAttribute('data-en');
+                    }
+                });
+            } else {
+                // Switch to Arabic
+                currentLang = 'ar';
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                langText.textContent = 'English';
+                
+                // Update all elements with translation data
+                document.querySelectorAll('[data-ar]').forEach(element => {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = element.getAttribute('data-ar');
+                    } else {
+                        element.textContent = element.getAttribute('data-ar');
+                    }
+                });
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header background on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Number counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = parseInt(counter.getAttribute('data-target') || counter.innerText.replace('+', ''));
+                    const count = parseInt(counter.innerText.replace('+', ''));
+
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc) + '+';
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target + '+';
+                    }
+                };
+
+                // Set data-target attribute
+                counter.setAttribute('data-target', counter.innerText.replace('+', ''));
+                counter.innerText = '0+';
+                
+                updateCount();
+            });
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsSection = document.querySelector('.stats');
+        const statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        statsObserver.observe(statsSection);
+
+        // Add interactive hover effects
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            const rate = scrolled * -0.5;
+            
+            if (hero) {
+                hero.style.transform = `translateY(${rate}px)`;
+            }
+        });
+
+        // Book consultation function
+        function bookConsultation(type) {
+            alert(type === 'text' ? 
+                  (currentLang === 'ar' ? 'تم طلب استشارة نصية بنجاح!' : 'Text consultation requested successfully!') :
+                  (currentLang === 'ar' ? 'تم طلب استشارة فيديو بنجاح!' : 'Video consultation requested successfully!'));
+        }
+    </script>
+</body>
+</html>
